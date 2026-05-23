@@ -1,0 +1,24 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+
+RUN apk add --no-cache clang zlib-dev
+
+WORKDIR /src
+COPY src/RinhaApi/RinhaApi.csproj .
+RUN dotnet restore -r linux-musl-x64
+
+COPY src/RinhaApi/ .
+RUN dotnet publish -c Release -r linux-musl-x64 -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-alpine
+
+WORKDIR /app
+COPY --from=build /app .
+
+ENV DOTNET_gcServer=0
+ENV DOTNET_GCConserveMemory=9
+ENV PORT=8080
+ENV VECTOR_SEARCH_URL=http://vector-search:8081
+
+EXPOSE 8080
+
+ENTRYPOINT ["./RinhaApi"]

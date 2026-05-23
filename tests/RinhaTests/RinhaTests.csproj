@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/RinhaApi/Models.cs" Link="RinhaApi/Models.cs" />
+    <Compile Include="../../src/RinhaApi/Vectorizer.cs" Link="RinhaApi/Vectorizer.cs" />
+    <Compile Include="../../src/VectorSearch/Models.cs" Link="VectorSearch/Models.cs" />
+    <Compile Include="../../src/VectorSearch/ReferenceLoader.cs" Link="VectorSearch/ReferenceLoader.cs" />
+    <Compile Include="../../src/VectorSearch/LinearSearch.cs" Link="VectorSearch/LinearSearch.cs" />
+    <Compile Include="../../src/VectorSearch/VpTree.cs" Link="VectorSearch/VpTree.cs" />
+  </ItemGroup>
+
+</Project>
