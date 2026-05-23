@@ -1,0 +1,7 @@
+{
+  "participants": ["Jorge Zupirolli"],
+  "social": ["https://github.com/jorgezup"],
+  "source-code-repo": "https://github.com/jorgezup/rinha-dotnet10",
+  "stack": [".net 10", "native aot", "nginx", "brute-force knn"],
+  "open_to_work": true
+}
